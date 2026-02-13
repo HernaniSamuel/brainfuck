@@ -1,4 +1,4 @@
-use brainfuck::{lexer, parser};
+use brainfuck::{lexer, parser, backend};
 use std::env;
 use std::fs::File;
 use std::io::Read;
@@ -51,6 +51,7 @@ fn main() {
         }
     };
 
-    // Debugging
-    println!("{:?}", parser);
+    // Interpreter
+    backend::interpreter::interpret(parser);
+    
 }
