@@ -1,4 +1,4 @@
-use brainfuck::{lexer, parser, backend};
+use brainfuck::{backend, lexer, parser};
 use std::env;
 use std::fs::File;
 use std::io::Read;
@@ -28,7 +28,7 @@ fn main() {
     };
 
     let mut source_code = String::new();
-    if let Err(_) = file.read_to_string(&mut source_code) {
+    if file.read_to_string(&mut source_code).is_err() {
         eprintln!("ERROR: Could not read file '{}'", file_name);
         std::process::exit(1)
     }
@@ -53,5 +53,4 @@ fn main() {
 
     // Interpreter
     backend::interpreter::interpret(parser);
-    
 }

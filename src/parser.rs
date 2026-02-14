@@ -1,7 +1,7 @@
 use crate::ast::Node;
 use crate::lexer::Token;
 
-// Check if all [ have its own ]
+// Check if all '[' have its own ']'
 fn check_loop_integrity(tokens: Vec<Token>) -> Result<bool, String> {
     let mut loop_start_counter: i32 = 0;
     for token in tokens {
@@ -12,7 +12,7 @@ fn check_loop_integrity(tokens: Vec<Token>) -> Result<bool, String> {
             loop_start_counter -= 1;
         }
         if loop_start_counter < 0 {
-                return Err("Unbalanced loop".to_string());
+            return Err("Unbalanced loop".to_string());
         }
     }
     if loop_start_counter != 0 {
@@ -51,25 +51,25 @@ fn parse_common(tokens: &Vec<Token>, index: &mut usize) -> Result<Option<Node>, 
         Token::DecrementValue => Ok(Some(Node::Decrement)),
         Token::InputValue => Ok(Some(Node::Input)),
         Token::PrintValue => Ok(Some(Node::Print)),
-        Token::LoopStart => Ok(Some(Node::Loop(parse_loop(index, &tokens)?))),
+        Token::LoopStart => Ok(Some(Node::Loop(parse_loop(index, tokens)?))),
         Token::LoopEnd => Ok(None),
         Token::EOF => Ok(None),
     }
 }
 
-// recoursive function calls for internal loops 
+// recoursive function calls for internal loops
 fn parse_loop(index: &mut usize, tokens: &Vec<Token>) -> Result<Vec<Node>, String> {
     let mut loop_content: Vec<Node> = Vec::new();
     *index += 1;
     while tokens[*index] != Token::LoopEnd {
-        match parse_common(&tokens, index) {
+        match parse_common(tokens, index) {
             Ok(Some(node)) => loop_content.push(node),
             Ok(None) => { /* ignore */ }
             Err(e) => return Err(e),
         };
         *index += 1;
     }
-        
+
     // return
     Ok(loop_content)
 }

@@ -1,12 +1,3 @@
-/* LEXER
-O lexer é uma struct que faz o seguinte:
-    1. recebe a string contendo o código-fonte
-    2. transforma essa string em um vetor de chars
-    3. itera sobre o vetor de chars usando o elemento index da struct fazendo o seguinte:
-        I. ignora whitespaces, tabs e newlines avançando o index em 1 sem registrar nada
-        II. usa um enum com match pra registrar tokens válidos, ignorar ou dar erro
-    4. retorna um vetor de tokens ou retorna erro
-*/
 #[derive(Debug, Clone, PartialEq)]
 pub enum Token {
     IncrementPointer, // >
