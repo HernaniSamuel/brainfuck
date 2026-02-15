@@ -11,12 +11,18 @@ pub enum Token {
     EOF,              // End of file
 }
 
+/*  
+    Previously, the lexer would throw an error in cases where a symbol was not recognized, 
+    but I realized that this hindered the running of older .bf files,
+    so I decided to change the lexer's behavior to simply ignore those symbols. 
+*/
+
 pub fn tokenize(source: String) -> Result<Vec<Token>, String> {
     // transform string into a vector of chars to make easy to iterate
     let source_chars: Vec<char> = source.chars().collect();
     // create the vector of tokens that will be returned
     let mut tokens: Vec<Token> = Vec::new();
-    // iterate and populate tokens and handle errors
+    // iterate and populate tokens
     for character in source_chars {
         match character {
             '>' => tokens.push(Token::IncrementPointer),
@@ -28,7 +34,7 @@ pub fn tokenize(source: String) -> Result<Vec<Token>, String> {
             '[' => tokens.push(Token::LoopStart),
             ']' => tokens.push(Token::LoopEnd),
             ' ' | '\t' | '\n' | '\r' => {}
-            _ => return Err(format!(" there is an invalid symbol '{}'", character)),
+            _ => {/* Ignoring not recognized symbols */},
         }
     }
     tokens.push(Token::EOF);
